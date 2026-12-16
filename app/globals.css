@@ -183,3 +183,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .nami-booking .instructor{font-size:11px;line-height:1.75;color:var(--muted);margin-top:5px}
 .nami-booking input{font-size:14px;color:var(--espresso);background:#FFFCF8}
 @media(max-width:600px){.nami-booking{padding:27px 16px 70px!important}.nami-booking h1{font-size:39px!important}.nami-booking .session{flex-wrap:wrap}.nami-booking .sessionMain{flex:1 1 100%}.nami-booking .session .book{width:100%}}
+
+.nami-site .nami-footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.nami-site .nami-footer-brand small{color:#816C5D;letter-spacing:.08em;font-size:10px;padding-left:4px}
