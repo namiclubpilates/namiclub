@@ -48,3 +48,25 @@
  .stat-card{padding:14px}
  .admin-topbar b{display:none}
 }
+
+/* Nami admin brand consistency */
+.admin-shell,.admin-login{--a:#4A3A2F;--b:#F7F4ED;--line:#DED1C3;--muted:#847366;color:#4A3A2F;font-family:'Montserrat',Arial,sans-serif}
+.admin-shell{background:#F7F4ED}
+.admin-sidebar,.admin-topbar,.admin-panel,.stat-card,.login-card,.admin-modal{background:#FFFCF8}
+.admin-brand strong{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:400;letter-spacing:.13em;text-transform:lowercase}
+.admin-brand small{color:#80624F;letter-spacing:.2em}
+.login-logo{background:#E8DDCF;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.login-logo img{display:block;width:90%;height:90%;object-fit:contain}
+.admin-eyebrow,.sidebar-caption{color:#80624F}
+.nav-active{background:#E8DDCF;color:#4A3A2F}
+.nav-item{color:#6E5B4E}
+.admin-user,.stat-icon{background:#E8DDCF;color:#4A3A2F}
+.admin-primary{background:#4A3A2F}
+.admin-secondary,.tiny-btn{color:#4A3A2F;border-color:#DED1C3}
+.admin-heading h1,.admin-panel h2,.login-card h1{font-family:'Playfair Display',Georgia,serif;color:#4A3A2F}
+.quick-link{background:#F7F4ED;color:#4A3A2F}
+.admin-table-panel th{background:#F7F4ED;color:#765F50}
+.admin-table-panel td{color:#4A3A2F}
+.admin-login{background:#F7F4ED}
+.login-card input,.form-fields input:not([type=checkbox]),.form-fields select{border-color:#DED1C3}
+.admin-modal{color:#4A3A2F}
