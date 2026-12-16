@@ -32,6 +32,7 @@
 - Informacja o zapisach indywidualnych: przez wiadomość prywatną / kontakt telefoniczny.
 - Rejestracja użytkownika i konto klienta; brak sprecyzowanego pełnego zestawu pól do wypełnienia.
 - Zakup karnetów przez system płatności oraz obowiązkowa akceptacja regulaminu przed zakupem.
+- Możliwość podania kodu rabatowego przy zakupie karnetu (szczegółowe zasady promocji do ustalenia).
 - Uzupełnić „O studiu” oraz rozwijane najczęściej zadawane pytania.
 
 ## Status implementacji w repo
@@ -43,7 +44,7 @@
 - [ ] Zasady anulowania egzekwowane atomowo w Supabase RPC `cancel_my_booking`.
 - [ ] Konfiguracja powiadomień e-mail/SMS (kanał i harmonogram jeszcze do ustalenia).
 - [ ] Automatyczne monitorowanie ważności karnetów i wysyłka przypomnień.
-- [ ] System płatności, finalizacja zamówienia i akceptacja wersjonowanego regulaminu.
+- [ ] System płatności, finalizacja zamówienia, kod rabatowy i akceptacja wersjonowanego regulaminu.
 - [ ] Uzupełnienie danych kontaktowych, adresu studia i opisów form zajęć.
 - [ ] Wprowadzenie cennika do tabel `pass_types` po ustaleniu ważności karnetów.
 - [ ] Testy end-to-end z rzeczywistymi zapisami i kontrola uprawnień użytkowników.
