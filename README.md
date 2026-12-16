@@ -1,20 +1,31 @@
-# Pilates Studio
+# Nami Pilates Club
 
-Next.js App Router starter for a Pilates studio website.
+Aplikacja studia Nami Pilates Club (Next.js App Router, Supabase).
 
-## Local development
+## Tożsamość marki
+
+- Motto: **Ruch w twoim rytmie.**
+- Typografia: Playfair Display (nagłówki), Montserrat (interfejs)
+- Kolory: Ivory `#F7F4ED`, Sand `#E8DDCF`, Beige `#CDBBA8`, Taupe `#9B887B`, Espresso `#4A3A2F`
+- Znak marki: `public/nami-logo.svg` i `public/nami-wave.svg` — adaptacja referencji graficznych; przed drukiem należy podmienić na oryginalne pliki wektorowe.
+
+## Uruchomienie lokalne
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Skopiuj `.env.example` do `.env.local` i skonfiguruj klucze **publiczne** Supabase (nie umieszczaj service_role w kodzie klienta).
 
-## Important
+## Funkcje
 
-The schedule and class availability are **demo data**. The booking dialog is informational: it does not create reservations. Database schema exists separately on the Pilates Supabase project but is not connected to this frontend yet. Implement authentication, transactional capacity checks, booking API, admin tools, and payment integration before accepting real reservations.
+- `/` — strona Nami, oferta i grafik zajęć z Supabase;
+- `/rezerwacje` — logowanie, zapisy, anulowanie, karnety;
+- `/admin` — panel dla użytkowników z przypisaną rolą w `staff_roles`.
 
-Vercel: connected to the Pilates project. Production changes deploy from the main branch.
+## Wdrożenie
 
-Admin interface: `/admin` (requires Supabase environment variables and an authorized staff account).
+Repozytorium **namiclubpilates/namiclub** nie jest jeszcze połączone z Vercel. Dotychczasowa strona produkcyjna nadal działa ze starego repozytorium. Zmiany w tym repo nie trafiają automatycznie do produkcji.
+
+Nie usuwaj istniejącego projektu Supabase ani starego repozytorium przed migracją wdrożenia.
