@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .nami-site .heroWave{width:135px;height:68px;object-fit:contain}
 .nami-site .heroQuote small{font:500 10px 'Montserrat',Arial,sans-serif;letter-spacing:.3em;color:#735E50}
 .nami-site .schedule{background:#FFFCF8;padding:90px max(5%,calc((100% - 1170px)/2))}
-.nami-site .sectionTop{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:34px}
+.nami-site .sectionTop{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:34px}
 .nami-site .sectionTop h2,.nami-site .about h2{font-size:clamp(38px,4vw,60px);margin:14px 0}
 .nami-site .sectionTop p,.nami-site .aboutCopy p{font-size:12px;line-height:1.9;color:var(--muted)}
 .nami-site .weekSwitcher{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:7px;flex:none}
