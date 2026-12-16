@@ -70,3 +70,33 @@
 .admin-login{background:#F7F4ED}
 .login-card input,.form-fields input:not([type=checkbox]),.form-fields select{border-color:#DED1C3}
 .admin-modal{color:#4A3A2F}
+
+/* Click-to-edit CMS */
+.nami-editor{min-width:0}
+.nami-editor-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px;padding:24px;background:#E8DDCF;border:1px solid #D9C9B8}
+.nami-editor-intro h2{font:400 27px 'Playfair Display',Georgia,serif;color:#4A3A2F;margin:0 0 7px}
+.nami-editor-intro p{font-size:12px;line-height:1.75;color:#715F53;margin:0}
+.nami-editor-intro a{flex:none;padding:12px 15px}
+.nami-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.nami-editor-card{min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:#FFFCF8;border:1px solid #DED1C3}
+.nami-editor-card small{display:block;color:#9B887B;font-size:10px;letter-spacing:.03em;margin-bottom:10px}
+.nami-editor-card h3{margin:0 0 10px;font:400 27px 'Playfair Display',Georgia,serif;color:#4A3A2F}
+.nami-editor-card p{color:#7F7066;font-size:11px;line-height:1.75;margin:0;max-width:48ch;overflow-wrap:anywhere}
+.nami-editor-card>.admin-secondary{align-self:flex-start}
+.nami-editor-items{display:flex;flex-direction:column;gap:6px}
+.nami-editor-item{display:flex;align-items:stretch;gap:6px;min-width:0}
+.nami-editor-item>button:first-child{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#F7F4ED;border:1px solid #E1D8CE;padding:11px 12px;color:#4A3A2F;font-size:11px;overflow-wrap:anywhere}
+.nami-editor-item strong{white-space:nowrap;font-weight:600}
+.nami-editor-delete{background:#FFFCF8;color:#AF7169;border:1px solid #E6D8CD;padding:0 12px;font-size:17px}
+.nami-editor-add{width:100%;text-align:left;background:transparent;border:1px dashed #CDBBA8;color:#70584B;padding:12px;font-size:11px;margin-top:3px}
+.nami-editor-modal{width:min(100%,650px)}
+.nami-editor-fields{display:grid;gap:18px}
+.nami-editor-fields>label{display:flex;flex-direction:column;gap:9px;min-width:0;color:#59463A;font-size:12px;font-weight:600}
+.nami-editor-fields input:not([type=file]),.nami-editor-fields textarea,.nami-editor-fields select{width:100%;border:1px solid #D5C9BC;background:#FFFDF9;color:#4A3A2F;border-radius:4px;padding:13px;font:400 13px 'Montserrat',Arial,sans-serif;line-height:1.55}
+.nami-editor-fields textarea{resize:vertical;min-height:88px}
+.nami-editor-upload{display:flex;flex-direction:column;gap:10px;padding:12px;background:#F7F4ED;border:1px dashed #CDBBA8}
+.nami-editor-upload input{max-width:100%;font-size:11px}
+.nami-editor-upload img{display:block;width:100%;max-height:180px;object-fit:contain;background:#E8DDCF}
+.nami-editor-upload small{font-size:10px;color:#7B685B;font-weight:400}
+@media(max-width:850px){.nami-editor-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.nami-editor-intro{flex-direction:column;align-items:flex-start;padding:18px}.nami-editor-intro a{width:100%;text-align:center}.nami-editor-card{padding:18px}.nami-editor-modal{padding:18px 15px}.nami-editor-card h3{font-size:24px}}
