@@ -100,3 +100,31 @@
 .nami-editor-upload small{font-size:10px;color:#7B685B;font-weight:400}
 @media(max-width:850px){.nami-editor-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.nami-editor-intro{flex-direction:column;align-items:flex-start;padding:18px}.nami-editor-intro a{width:100%;text-align:center}.nami-editor-card{padding:18px}.nami-editor-modal{padding:18px 15px}.nami-editor-card h3{font-size:24px}}
+
+/* Click-to-edit records: comfortable cards on desktop and phone */
+.admin-records-section{min-width:0}
+.admin-records-intro{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.admin-records-intro h2{margin:0;font:400 29px 'Playfair Display',Georgia,serif;color:#4A3A2F}
+.admin-records-intro p{margin:0;font-size:12px;line-height:1.75;color:#847366}
+.admin-records-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.admin-record{min-width:0;background:#FFFCF8;border:1px solid #E1D6CB;display:flex;flex-direction:column;position:relative}
+.admin-record-open{width:100%;height:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:14px;border:0;background:transparent;padding:23px;text-align:left;color:#4A3A2F;cursor:pointer}
+.admin-record-open:hover:not(.admin-record-static){background:#F6F0E7}
+.admin-record-open>strong{font:400 23px/1.35 'Playfair Display',Georgia,serif;overflow-wrap:anywhere}
+.admin-record-kicker{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#8D7768}
+.admin-record-details{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#4A3A2F}
+.admin-record-details>span{display:flex;flex-direction:column;gap:5px;max-width:100%;overflow-wrap:anywhere}
+.admin-record-details small{color:#8D7768;font-size:10px}
+.admin-record-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #E3D8CE;padding-top:14px;font-size:11px;color:#765A48}
+.admin-record-static{cursor:default}
+.admin-record-remove{align-self:flex-end;margin:0 20px 17px;border:0;background:transparent;color:#9C6057;font-size:11px;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.admin-record-empty{border:1px dashed #D6C7B8;min-height:270px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:35px;background:#FFFCF8;gap:14px}
+.admin-record-empty h3{margin:0;font:400 29px 'Playfair Display',Georgia,serif}
+.admin-record-empty p{max-width:430px;line-height:1.7;font-size:12px;color:#846F60;margin:0}
+.admin-record-empty .admin-primary{margin-top:5px}
+.form-fields textarea{width:100%;min-height:100px;border:1px solid #D9C9BA;padding:13px;font:400 13px 'Montserrat',Arial,sans-serif;resize:vertical;color:#4A3A2F;background:white}
+.admin-image-control{display:flex;flex-direction:column;gap:10px}
+.admin-image-control img{width:100%;max-height:160px;object-fit:contain;background:#F7F4ED}
+.admin-record-open:focus-visible,.admin-record-remove:focus-visible{outline:2px solid #745443;outline-offset:2px}
+@media(max-width:980px){.admin-records-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.admin-record-open{padding:18px}.admin-record-open>strong{font-size:22px}.admin-record-details{gap:10px}.admin-record-remove{margin-right:16px}}
