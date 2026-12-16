@@ -128,3 +128,9 @@
 .admin-record-open:focus-visible,.admin-record-remove:focus-visible{outline:2px solid #745443;outline-offset:2px}
 @media(max-width:980px){.admin-records-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.admin-record-open{padding:18px}.admin-record-open>strong{font-size:22px}.admin-record-details{gap:10px}.admin-record-remove{margin-right:16px}}
+
+.nami-editor-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.nami-editor-shortcuts button{border:1px solid #D8C8B8;background:#FFFCF8;color:#4A3A2F;padding:15px 16px;text-align:left;font-size:12px;line-height:1.55;transition:background .15s}
+.nami-editor-shortcuts button:hover{background:#E8DDCF}
+.nami-editor-tip{font-size:11px!important;line-height:1.75!important;color:#806A5C!important;margin:0 0 12px!important;background:#F7F1EA;padding:12px;border-left:2px solid #A88C73}
+@media(max-width:600px){.nami-editor-shortcuts{grid-template-columns:1fr}}
