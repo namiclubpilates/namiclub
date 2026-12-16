@@ -9,7 +9,7 @@ export const OFFERS:Offer[] = [
   {id:"mata-plus",name:"Mata PLUS",category:"mata",entries:8,price:350,description:"Karnet na 8 zajęć na macie."},
   {id:"indywidualne",name:"Zajęcia indywidualne",category:"indywidualne",entries:1,price:160,description:"Indywidualne spotkanie — termin do ustalenia bezpośrednio ze studiem."}
 ];
-export const NAMI_RULES = {durationMinutes:55,reformerCapacity:6,mataCapacity:10,cancellationHours:6,reminderHours:24} as const;
+export const NAMI_RULES = {durationMinutes:55,reformerCapacity:6,mataCapacity:10,cancellationHours:6} as const;
 export const QUESTIONS = [
   {question:"Ile trwają zajęcia?",answer:"Standardowe zajęcia trwają 55 minut."},
   {question:"Ile osób jest w grupie?",answer:"Na reformerach ćwiczy maksymalnie 6 osób, a na macie maksymalnie 10 osób."},
