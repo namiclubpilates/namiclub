@@ -132,3 +132,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .nami-site .textLink{text-align:center}
  .nami-site .session .book{width:100%}
 }
+
+/* Nami — offer catalog and FAQ */
+.nami-site .nami-pricing{padding:90px max(5%,calc((100% - 1170px)/2));background:#F7F4ED}
+.nami-site .nami-section-heading{max-width:720px;margin-bottom:32px}
+.nami-site .nami-section-heading h2{font-size:clamp(39px,4.2vw,59px);margin:13px 0 15px}
+.nami-site .nami-section-heading p{font-size:13px;line-height:1.9;color:var(--muted)}
+.nami-site .nami-price-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin-bottom:22px}
+.nami-site .nami-price-group{min-width:0}
+.nami-site .nami-price-group h3{font-size:31px;margin:0 0 17px}
+.nami-site .nami-price-group:last-child{grid-column:1/-1}
+.nami-site .nami-price-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.nami-site .nami-price-card{background:#FFFCF8;border:1px solid var(--line);padding:24px;min-height:184px;display:flex;justify-content:space-between;align-items:flex-start;flex-direction:column;gap:15px}
+.nami-site .nami-price-card h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;font-weight:600}
+.nami-site .nami-price-card p{color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:10px}
+.nami-site .nami-price-card small{font-size:10px;color:#8A796D}
+.nami-site .nami-price-card strong{font:400 29px 'Playfair Display',Georgia,serif;color:var(--espresso)}
+.nami-site .nami-fineprint{font-size:11px;line-height:1.8;color:var(--muted);margin:12px 0 20px}
+.nami-site .nami-faq{background:#E8DDCF;padding:80px max(5%,calc((100% - 1170px)/2))}
+.nami-site .nami-faq-items{max-width:920px;border-top:1px solid #CDBBA8}
+.nami-site .nami-faq details{border-bottom:1px solid #CDBBA8;padding:22px 4px}
+.nami-site .nami-faq summary{cursor:pointer;list-style-position:outside;font-size:13px;font-weight:500;line-height:1.7}
+.nami-site .nami-faq details p{font-size:12px;line-height:1.85;color:var(--muted);margin:12px 0 0;max-width:740px}
+@media(max-width:760px){
+ .nami-site .nami-pricing{padding:60px 5%}
+ .nami-site .nami-faq{padding:60px 5%}
+ .nami-site .nami-price-groups{grid-template-columns:1fr;gap:35px}
+ .nami-site .nami-price-group:last-child{grid-column:auto}
+ .nami-site .nami-price-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .nami-site .nami-price-card{padding:15px;min-height:174px}
+ .nami-site .nami-price-card h4{font-size:11px}
+ .nami-site .nami-price-card strong{font-size:25px}
+}
+@media(max-width:360px){
+ .nami-site .nami-price-cards{grid-template-columns:1fr}
+ .nami-site .nami-price-card{min-height:0}
+}
