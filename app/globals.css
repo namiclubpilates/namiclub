@@ -168,3 +168,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .nami-site .nami-price-cards{grid-template-columns:1fr}
  .nami-site .nami-price-card{min-height:0}
 }
+
+/* Booking account: reuse Nami components outside the homepage scope */
+.nami-booking{font-family:'Montserrat',Arial,sans-serif;color:var(--espresso);min-height:100vh}
+.nami-booking h1,.nami-booking h2{font-family:'Playfair Display',Georgia,serif;font-weight:400}
+.nami-booking h1 em{color:var(--taupe)}
+.nami-booking>.eyebrow{color:#80624F}
+.nami-booking .primary{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;background:var(--espresso);color:var(--ivory);border:1px solid var(--espresso);border-radius:2px;font-size:12px}
+.nami-booking .book{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 18px;background:transparent;border:1px solid var(--beige);color:var(--espresso);font-size:11px;font-weight:600;white-space:nowrap}
+.nami-booking .book:disabled{opacity:.55;cursor:not-allowed}
+.nami-booking .session{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:17px 0}
+.nami-booking .sessionMain{flex:1;min-width:0}
+.nami-booking .sessionName{font-size:13px;font-weight:600}
+.nami-booking .instructor{font-size:11px;line-height:1.75;color:var(--muted);margin-top:5px}
+.nami-booking input{font-size:14px;color:var(--espresso);background:#FFFCF8}
+@media(max-width:600px){.nami-booking{padding:27px 16px 70px!important}.nami-booking h1{font-size:39px!important}.nami-booking .session{flex-wrap:wrap}.nami-booking .sessionMain{flex:1 1 100%}.nami-booking .session .book{width:100%}}
