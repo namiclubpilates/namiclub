@@ -36,12 +36,12 @@ const CARDS:{group:Group;title:string;description:string}[]=[
  {group:"contact",title:"Kontakt i stopka",description:"Telefon, e-mail, Instagram i adres"}
 ];
 const toForm=(o:object):Record<string,string>=>Object.fromEntries(Object.entries(o).filter(([,v])=>typeof v!=="object").map(([k,v])=>[k,String(v??"")]));
-export default function SiteEditor({db,studio}:{db:SupabaseClient;studio:string|null}){
+export default function SiteEditor({db,studio,onNavigate}:{db:SupabaseClient;studio:string|null;onNavigate:(section:"pass_types"|"class_types"|"class_sessions"|"instructors")=>void}){
  const [page,setPage]=useState<PageContent>(DEFAULT_PAGE);
  const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[uploading,setUploading]=useState(false);
  const [notice,setNotice]=useState(""),[error,setError]=useState("");
  const [editor,setEditor]=useState<Editor|null>(null),[form,setForm]=useState<Record<string,string>>({});
- const load=useCallback(async()=>{if(!studio)return;setLoading(true);const {data,error}=await db.from("site_pages").select("content").eq("studio_id",studio).maybeSingle();if(error)setError(error.message);else setPage(parsePageContent(data?.content));setLoading(false)},[db,studio]);
+ const load=useCallback(async()=>{if(!studio){setLoading(false);return}setLoading(true);const {data,error}=await db.from("site_pages").select("content").eq("studio_id",studio).maybeSingle();if(error)setError(error.message);else{setError("");setPage(parsePageContent(data?.content));}setLoading(false)},[db,studio]);
  useEffect(()=>{void load()},[load]);
  function open(group:Group,index?:number,newItem=false){
   if(group==="offers"||group==="highlights"||group==="faq"){
@@ -122,10 +122,11 @@ export default function SiteEditor({db,studio}:{db:SupabaseClient;studio:string|
   <div className="nami-editor-intro"><div><h2>Edytuj swoją stronę</h2><p>Kliknij dowolną sekcję, wprowadź zmiany i zapisz. Nie musisz edytować kodu.</p></div><a className="admin-secondary" href="/" target="_blank" rel="noreferrer">Otwórz stronę ↗</a></div>
   {loading?<p>Ładowanie treści strony…</p>:!studio?<div className="admin-error">Najpierw utwórz studio w ustawieniach.</div>:<>
    {notice&&<div className="admin-success">{notice}<button onClick={()=>setNotice("")}>×</button></div>}
-   {error&&!editor&&<div className="admin-error">{error}</div>}
+   {error&&!editor&&<div className="admin-error" role="alert">{error}</div>}
+   <div className="nami-editor-shortcuts"><button type="button" onClick={()=>onNavigate("class_sessions")}>Edytuj terminy zajęć ↗</button><button type="button" onClick={()=>onNavigate("class_types")}>Edytuj rodzaje zajęć ↗</button><button type="button" onClick={()=>onNavigate("pass_types")}>Karnety w systemie rezerwacji ↗</button><button type="button" onClick={()=>onNavigate("instructors")}>Instruktorzy i zdjęcia ↗</button></div>
    <div className="nami-editor-grid">{CARDS.map(card=><article key={card.group} className="nami-editor-card">
     <div><small>{card.description}</small><h3>{card.title}</h3><p>{subtitle(card.group)}</p></div>
-    {card.group==="offers"?<div className="nami-editor-items">{page.offers.map((o,i)=><div className="nami-editor-item" key={o.id}><button onClick={()=>open("offers",i)}>{o.name} <strong>{o.price} zł</strong></button><button className="nami-editor-delete" onClick={()=>void remove("offers",i)} title="Usuń" aria-label={"Usuń "+o.name}>×</button></div>)}<button className="nami-editor-add" onClick={()=>open("offers",undefined,true)}>+ Dodaj karnet lub ofertę</button></div>
+    {card.group==="offers"?<div className="nami-editor-items"><p className="nami-editor-tip">Ten cennik jest widoczny na stronie. Karnety używane do rezerwacji edytujesz osobno w zakładce „Karnety”.</p>{page.offers.map((o,i)=><div className="nami-editor-item" key={o.id}><button onClick={()=>open("offers",i)}>{o.name} <strong>{o.price} zł</strong></button><button className="nami-editor-delete" onClick={()=>void remove("offers",i)} title="Usuń" aria-label={"Usuń "+o.name}>×</button></div>)}<button className="nami-editor-add" onClick={()=>open("offers",undefined,true)}>+ Dodaj karnet lub ofertę</button></div>
     :card.group==="highlights"?<div className="nami-editor-items">{page.highlights.map((o,i)=><div className="nami-editor-item" key={i}><button onClick={()=>open("highlights",i)}>{o.title}</button><button className="nami-editor-delete" onClick={()=>void remove("highlights",i)} aria-label={"Usuń "+o.title}>×</button></div>)}<button className="nami-editor-add" onClick={()=>open("highlights",undefined,true)}>+ Dodaj wyróżnik</button></div>
     :card.group==="faq"?<div className="nami-editor-items"><button className="nami-editor-add" onClick={()=>open("faq")}>Edytuj nagłówek FAQ</button>{page.faq.items.map((o,i)=><div className="nami-editor-item" key={i}><button onClick={()=>open("faq",i)}>{o.question}</button><button className="nami-editor-delete" onClick={()=>void remove("faq",i)} aria-label={"Usuń "+o.question}>×</button></div>)}<button className="nami-editor-add" onClick={()=>open("faq",undefined,true)}>+ Dodaj pytanie</button></div>
     :<button className="admin-secondary" onClick={()=>open(card.group)}>Edytuj sekcję →</button>}
@@ -143,6 +144,7 @@ export default function SiteEditor({db,studio}:{db:SupabaseClient;studio:string|
      <small>Dodaj zdjęcie z urządzenia lub wklej adres URL. Do 6 MB.</small>
     </div>}
    </label>)}</div>
+   {editor.group==="offers"&&<p className="nami-editor-tip">Zmiana tej ceny aktualizuje cennik na stronie, ale nie zmienia automatycznie ceny karnetu w bazie rezerwacji.</p>}
    {error&&<div className="admin-error" role="alert">{error}</div>}
    <div className="modal-actions"><button className="admin-secondary" disabled={saving||uploading} onClick={close}>Anuluj</button><button className="admin-primary" disabled={saving||uploading} onClick={()=>void save()}>{saving?"Zapisuję…":uploading?"Wysyłanie zdjęcia…":"Zapisz i opublikuj"}</button></div>
   </section></div>}
