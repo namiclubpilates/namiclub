@@ -13,10 +13,14 @@ const FIELDS:Partial<Record<Group,Field[]>>={
  hero:[F("eyebrow","Napis nad nagłówkiem"),F("title","Duży nagłówek"),F("description","Opis","textarea"),F("imageUrl","Zdjęcie sekcji głównej","image"),F("buttonText","Tekst przycisku"),F("secondaryText","Drugi przycisk"),F("visualTitle","Hasło na zdjęciu"),F("visualCaption","Podpis na zdjęciu")],
  schedule:[F("eyebrow","Napis nad grafikiem"),F("title","Tytuł grafiku"),F("description","Opis grafiku","textarea"),F("footer","Informacja pod grafikiem","textarea")],
  pricing:[F("eyebrow","Napis nad cennikiem"),F("title","Tytuł cennika"),F("description","Opis","textarea"),F("note","Informacja pod cenami","textarea")],
+ pilates:[F("eyebrow","Napis nad sekcją"),F("title","Nagłówek"),F("description","Czym jest pilates?","textarea"),F("benefitOne","Korzyść 1"),F("benefitTwo","Korzyść 2"),F("benefitThree","Korzyść 3")],
+ reformer:[F("eyebrow","Napis nad sekcją"),F("title","Nagłówek"),F("description","Co dają zajęcia na reformerze?","textarea"),F("benefitOne","Korzyść 1"),F("benefitTwo","Korzyść 2"),F("benefitThree","Korzyść 3"),F("imageUrl","Zdjęcie reformera","image")],
+ mat:[F("eyebrow","Napis nad sekcją"),F("title","Nagłówek"),F("description","Co dają zajęcia na macie?","textarea"),F("benefitOne","Korzyść 1"),F("benefitTwo","Korzyść 2"),F("benefitThree","Korzyść 3"),F("imageUrl","Zdjęcie ćwiczeń na macie","image")],
+ location:[F("eyebrow","Napis nad mapą"),F("title","Nagłówek"),F("description","Opis dojazdu","textarea"),F("address","Adres studia (do wyświetlenia na mapie)"),F("mapsUrl","Opcjonalny link do miejsca w Google Maps","url")],
  team:[F("eyebrow","Napis nad instruktorami"),F("title","Nagłówek instruktorów")],
  about:[F("eyebrow","Napis nad sekcją"),F("title","Nagłówek"),F("description","Opis studia","textarea"),F("imageUrl","Zdjęcie sekcji","image"),F("visualTitle","Hasło na zdjęciu"),F("visualSubtitle","Druga linia hasła"),F("buttonText","Tekst przycisku")],
  faq:[F("eyebrow","Napis nad pytaniami"),F("title","Tytuł FAQ")],
- contact:[F("email","E-mail","email"),F("phone","Telefon"),F("instagram","Instagram (login bez linku)"),F("address","Adres studia","textarea"),F("footerText","Tekst w stopce")]
+ contact:[F("email","E-mail","email"),F("phone","Telefon"),F("instagram","Instagram — nazwa profilu lub link"),F("facebook","Facebook — link do profilu","url"),F("tiktok","TikTok — nazwa profilu lub link"),F("address","Adres studia","textarea"),F("footerText","Tekst w stopce")]
 };
 const LIST_FIELDS:Record<"offers"|"highlights"|"faq-item",Field[]>={
  offers:[F("name","Nazwa oferty"),F("category","Rodzaj zajęć","category"),F("entries","Liczba wejść","number"),F("price","Cena w zł","number"),F("description","Opis","textarea")],
@@ -29,11 +33,15 @@ const CARDS:{group:Group;title:string;description:string}[]=[
  {group:"highlights",title:"Wyróżniki",description:"Krótkie informacje pod nagłówkiem"},
  {group:"schedule",title:"Grafik na stronie",description:"Tytuły i opisy obok kalendarza"},
  {group:"pricing",title:"Sekcja cennika",description:"Teksty nad i pod ofertami"},
+ {group:"pilates",title:"Czym jest pilates?",description:"Wprowadzenie, zalety i trzy korzyści"},
+ {group:"reformer",title:"Pilates na reformerze",description:"Opis, korzyści i zdjęcie reformera"},
+ {group:"mat",title:"Pilates na macie",description:"Opis, korzyści i zdjęcie zajęć"},
+ {group:"location",title:"Lokalizacja i mapa",description:"Adres, mapa Google i przycisk dojazdu"},
  {group:"offers",title:"Ceny i karnety",description:"Nazwy, liczba wejść, opisy i ceny na stronie"},
  {group:"team",title:"Sekcja instruktorów",description:"Nagłówki zespołu"},
  {group:"about",title:"O studiu",description:"Opis, zdjęcie i hasła"},
  {group:"faq",title:"Najczęstsze pytania",description:"Nagłówek, pytania i odpowiedzi"},
- {group:"contact",title:"Kontakt i stopka",description:"Telefon, e-mail, Instagram i adres"}
+ {group:"contact",title:"Znajdziesz nas",description:"Instagram, TikTok, Facebook, telefon, e-mail i stopka"}
 ];
 const toForm=(o:object):Record<string,string>=>Object.fromEntries(Object.entries(o).filter(([,v])=>typeof v!=="object").map(([k,v])=>[k,String(v??"")]));
 export default function SiteEditor({db,studio,onNavigate}:{db:SupabaseClient;studio:string|null;onNavigate:(section:"pass_types"|"class_types"|"class_sessions"|"instructors")=>void}){
@@ -137,7 +145,7 @@ export default function SiteEditor({db,studio,onNavigate}:{db:SupabaseClient;stu
    <div className="nami-editor-fields">{fieldsFor().map(field=><label key={field.key}><span>{field.label}</span>
     {field.kind==="textarea"?<textarea rows={4} value={form[field.key]??""} onChange={e=>modify(field.key,e.target.value)}/>
     :field.kind==="category"?<select value={form[field.key]??"reformer"} onChange={e=>modify(field.key,e.target.value)}><option value="reformer">Reformer</option><option value="mata">Mata</option><option value="indywidualne">Indywidualne</option></select>
-    :<input type={field.kind==="number"?"number":field.kind==="email"?"email":"text"} min={field.kind==="number"?0:undefined} step={field.key==="price"?"0.01":field.kind==="number"?"1":undefined} value={form[field.key]??""} onChange={e=>modify(field.key,e.target.value)}/>}
+    :<input type={field.kind==="number"?"number":field.kind==="email"?"email":field.kind==="url"?"url":"text"} min={field.kind==="number"?0:undefined} step={field.key==="price"?"0.01":field.kind==="number"?"1":undefined} value={form[field.key]??""} onChange={e=>modify(field.key,e.target.value)}/>}
     {field.kind==="image"&&<div className="nami-editor-upload">
      <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" disabled={uploading||saving} onChange={e=>{const file=e.target.files?.[0];if(file)void upload(file,field.key)}}/>
      {form[field.key]&&<img src={form[field.key]} alt="Podgląd zdjęcia" />}
