@@ -13,12 +13,12 @@ export default function AuthRedirect(){
   if(!url||!key)return;
   const supabase=createClient(url,key,{auth:{detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}});
   async function finish(){
-   if(authError){window.history.replaceState(null,"",window.location.pathname);window.location.replace("/admin?auth_error=link");return}
+   if(authError){window.history.replaceState(null,"",window.location.pathname+window.location.search);window.location.replace("/admin?auth_error=link");return}
    const access_token=params.get("access_token"),refresh_token=params.get("refresh_token");
    window.history.replaceState(null,"",window.location.pathname);
    if(!access_token||!refresh_token)return;
    const {error}=await supabase.auth.setSession({access_token,refresh_token});
-   window.location.replace(error?"/admin?auth_error=login":"/admin");
+   window.location.replace(error?"/admin?auth_error=login":("/admin"+(params.get("type")==="recovery"||new URLSearchParams(window.location.search).has("reset")?"?reset=1":"")));
   }
   void finish();
  },[]);
