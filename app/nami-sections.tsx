@@ -26,7 +26,9 @@ export function PilatesEducation({page}:{page:PageContent}){
 export function FindNami({page}:{page:PageContent}){
  const location=page.location;
  const address=(location.address||page.contact.address||"").trim();
- const mapsLink=address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address):"";
+ const requestedMapUrl=(location.mapsUrl||"").trim();
+ const trustedMapUrl=(()=>{try{const u=new URL(requestedMapUrl);return u.protocol==="https:"&&["google.com","www.google.com","maps.google.com","maps.app.goo.gl"].includes(u.hostname.toLowerCase())?u.href:""}catch{return ""}})();
+ const mapsLink=trustedMapUrl||(address?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address):"");
  const mapSrc=address?"https://www.google.com/maps?q="+encodeURIComponent(address)+"&output=embed":"";
  const socials:Array<{name:SocialName;label:string;value:string;caption:string}>=[
  {name:"instagram",label:"Instagram",value:page.contact.instagram,caption:"Zobacz nasze zdjęcia"},
