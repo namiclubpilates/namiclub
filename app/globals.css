@@ -209,7 +209,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .nami-site .heroNumbers{margin-top:42px}
 .nami-site .heroNumbers strong{color:#9A563F}
 .nami-site .nami-story{padding:90px max(5%,calc((100% - 1170px)/2));background:#F8E8D8}
-.nami-site .nami-story-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:36px}
+.nami-site .nami-story-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:36px}
 .nami-site .nami-story-heading h2{font-size:clamp(40px,4.4vw,70px);margin:13px 0 0;line-height:1.18}
 .nami-site .nami-story-heading h2 em{color:#B16F55}
 .nami-site .nami-story-heading>p{max-width:320px;font-size:12px;line-height:2;color:#715B4D;margin:0 0 8px}
