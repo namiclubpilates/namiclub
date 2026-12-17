@@ -271,3 +271,71 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .nami-site *,.nami-site *:before,.nami-site *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .nami-reveal{opacity:1;transform:none}
 }
+
+/* Editorial Pilates guide */
+.nami-site .nami-learning{display:grid;grid-template-columns:1.15fr .85fr;min-height:470px;background:#F9E8DC;overflow:hidden}
+.nami-site .nami-learning-content{padding:85px max(35px,8%);align-self:center}
+.nami-site .nami-learning h2,.nami-site .nami-movement h2,.nami-site .nami-location h2,.nami-site .nami-social h2{font-size:clamp(39px,4.7vw,68px);line-height:1.15;letter-spacing:-.02em;margin:16px 0 23px}
+.nami-site .nami-learning p,.nami-site .nami-movement p,.nami-site .nami-location p,.nami-site .nami-social p{font-size:13px;line-height:2;color:#715D52;max-width:670px}
+.nami-site .nami-benefits{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.nami-site .nami-benefits>div{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:600;background:#FFF8EE;border:1px solid #E8CFBF;padding:13px 15px}
+.nami-site .nami-benefits span{color:#BB7557}
+.nami-site .nami-learning-art{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 30% 35%,#E9D1C4,#C8AA99 65%,#C29B84)}
+.nami-site .nami-learning-circle{height:310px;width:310px;border-radius:50%;background:#F7F1DEa8;border:1px solid #FFFCF899;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:400 clamp(38px,3.8vw,60px)/1.16 'Playfair Display',Georgia,serif;color:#624B40;transform:rotate(-8deg)}
+.nami-site .nami-learning-circle em{color:#A5674E}
+.nami-site .nami-learning-dot{position:absolute;height:140px;width:140px;background:#DEA07D;border-radius:50%;right:-30px;top:-35px;opacity:.65}
+.nami-site .nami-movement{display:grid;grid-template-columns:1fr 1fr;min-height:520px;background:#FFF9F2}
+.nami-site .nami-movement:nth-child(2){background:#E6EADF}
+.nami-site .nami-movement-reverse .nami-movement-image{order:2}
+.nami-site .nami-movement-image{min-height:520px;background:#DDCEBD;overflow:hidden}
+.nami-site .nami-movement-image img{display:block;width:100%;height:100%;max-height:730px;object-fit:cover;transition:transform .7s ease}
+.nami-site .nami-movement:hover .nami-movement-image img{transform:scale(1.025)}
+.nami-site .nami-movement-copy{padding:70px 10%;align-self:center}
+.nami-site .nami-movement-benefits{display:grid;gap:10px;margin:27px 0 30px}
+.nami-site .nami-movement-benefits>div{font-size:12px;padding:13px 0;border-bottom:1px solid #CCBFAE;display:flex;gap:20px;align-items:center}
+.nami-site .nami-movement-benefits span{font-size:10px;letter-spacing:.13em;color:#B57559}
+.nami-site .nami-movement .primary{background:#B17054;border-color:#B17054}
+.nami-site .nami-location{display:grid;grid-template-columns:.9fr 1.1fr;background:#FFF7EB;min-height:430px}
+.nami-site .nami-location-text{padding:75px 11%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.nami-site .nami-location-text address{font-size:15px;line-height:1.7;font-style:normal;font-weight:600;margin:16px 0 25px;white-space:pre-line}
+.nami-site .nami-location-text>.primary{background:#A66D52;border-color:#A66D52}
+.nami-site .nami-location-unset{padding:15px;border:1px dashed #D3B7A1;background:#FFFDF9;font-size:12px!important}
+.nami-site .nami-map{min-height:430px;background:#E6DED3}
+.nami-site .nami-map iframe{width:100%;height:100%;min-height:430px;border:0;display:block}
+.nami-site .nami-map-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;height:100%;min-height:430px;text-align:center;padding:30px;background:repeating-linear-gradient(45deg,#E9DECE,#E9DECE 20px,#E3D7C6 20px,#E3D7C6 40px);color:#745D4E}
+.nami-site .nami-map-placeholder svg{width:80px;height:80px}
+.nami-site .nami-map-placeholder strong{font:400 27px 'Playfair Display',Georgia,serif}
+.nami-site .nami-map-placeholder span{font-size:12px}
+.nami-site .nami-social{padding:86px max(5%,calc((100% - 1170px)/2));background:#F4E9DE}
+.nami-site .nami-social-heading{text-align:center;max-width:620px;margin:0 auto 34px}
+.nami-site .nami-social-heading h2 em{color:#B4765C}
+.nami-site .nami-social-heading p{margin:0 auto}
+.nami-site .nami-social-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.nami-site .nami-social-tile{min-width:0;min-height:175px;background:#FFF9F3;border:1px solid #E2D1C1;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:20px;transition:transform .25s ease,background .25s ease;position:relative;overflow-wrap:anywhere}
+.nami-site a.nami-social-tile:hover{transform:translateY(-5px);background:#FFF4E8}
+.nami-site .nami-social-icon{height:38px;width:38px;border-radius:50%;background:#EEDBCB;color:#8E5B45;display:grid;place-items:center}
+.nami-site .nami-social-icon svg{width:19px;height:19px}
+.nami-site .nami-social-tile strong{font-size:12px}
+.nami-site .nami-social-tile small{font-size:10px;color:#846F61;line-height:1.5}
+.nami-site .nami-social-arrow{position:absolute;right:17px;top:17px;font-size:19px;color:#A26D53}
+.nami-site .nami-social-soon{opacity:.63}
+@media(max-width:980px){
+ .nami-site .nami-learning-content{padding:65px 8%}
+ .nami-site .nami-learning-circle{width:240px;height:240px}
+ .nami-site .nami-movement-copy{padding:50px 8%}
+ .nami-site .nami-social-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .nami-site .nami-learning,.nami-site .nami-movement,.nami-site .nami-location{grid-template-columns:1fr}
+ .nami-site .nami-learning-content{padding:58px 6%}
+ .nami-site .nami-learning-art{min-height:245px}
+ .nami-site .nami-learning-circle{width:215px;height:215px;font-size:38px}
+ .nami-site .nami-movement-image,.nami-site .nami-movement-reverse .nami-movement-image{order:0;min-height:270px;max-height:320px}
+ .nami-site .nami-movement-copy{padding:48px 6%}
+ .nami-site .nami-location-text{padding:55px 6%}
+ .nami-site .nami-map,.nami-site .nami-map iframe,.nami-site .nami-map-placeholder{min-height:310px}
+ .nami-site .nami-social{padding:60px 5%}
+ .nami-site .nami-social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nami-site .nami-social-tile{min-height:158px;padding:16px}
+}
+@media(max-width:390px){.nami-site .nami-social-grid{grid-template-columns:1fr}.nami-site .nami-social-tile{min-height:115px}}
