@@ -12,10 +12,10 @@ export async function GET(req:Request){
   const {data:bookings,error}=await db.from("bookings").select("id,user_id,class_sessions!inner(starts_at,class_types(name),instructors(name))").eq("status","confirmed").gte("class_sessions.starts_at",start).lt("class_sessions.starts_at",end);
   if(error)return NextResponse.json({error:"Unable to load upcoming bookings"},{status:500});
   for(const b of bookings||[]){
-   const session=Array.isArray(b.class_sessions)?b.class_sessions[0]:b.class_sessions;if(!session)continue;
-   const {data:existing}=await db.from("booking_reminder_log").select("id").eq("booking_id",b.id).eq("reminder_type",type).maybeSingle();if(existing){skipped++;continue}
-   const {data:claim,error:claimError}=await db.from("booking_reminder_log").insert({booking_id:b.id,reminder_type:type}).select("id").single();if(claimError||!claim){skipped++;continue}
-   const {data:user,error:userError}=await db.auth.admin.getUserById(b.user_id);
+   const row:any=b;const session:any=Array.isArray(row.class_sessions)?row.class_sessions[0]:row.class_sessions;if(!session)continue;
+   const {data:existing}=await db.from("booking_reminder_log").select("id").eq("booking_id",row.id).eq("reminder_type",type).maybeSingle();if(existing){skipped++;continue}
+   const {data:claim,error:claimError}=await db.from("booking_reminder_log").insert({booking_id:row.id,reminder_type:type}).select("id").single();if(claimError||!claim){skipped++;continue}
+   const {data:user,error:userError}=await db.auth.admin.getUserById(row.user_id);
    if(userError||!user?.user?.email){await db.from("booking_reminder_log").delete().eq("id",claim.id);failed++;continue}
    const className=Array.isArray(session.class_types)?session.class_types[0]?.name:session.class_types?.name||"Pilates";
    const instructor=Array.isArray(session.instructors)?session.instructors[0]?.name:session.instructors?.name;
