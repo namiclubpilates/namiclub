@@ -339,3 +339,59 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .nami-site .nami-social-tile{min-height:158px;padding:16px}
 }
 @media(max-width:390px){.nami-site .nami-social-grid{grid-template-columns:1fr}.nami-site .nami-social-tile{min-height:115px}}
+
+/* Customer account, authentication and pass shop */
+.nami-auth,.nami-account{min-height:100vh;background:radial-gradient(circle at 90% 8%,#F2D8C8 0,transparent 30%),linear-gradient(140deg,#FAF5ED,#F0E7DA);color:#4A3A2F;padding:32px 5% 90px;font-family:'Montserrat',Arial,sans-serif}
+.nami-auth{display:grid;place-items:center}
+.nami-auth-card{width:min(100%,480px);background:#FFFCF8;border:1px solid #E5D6C7;border-radius:20px;padding:clamp(28px,6vw,52px);box-shadow:0 24px 80px #4A3A2F12}
+.nami-auth-brand img,.nami-account header img{width:160px;height:60px;object-fit:contain;object-position:left center;margin-bottom:25px}
+.nami-auth-card h1,.nami-account h1{font:400 clamp(42px,6vw,64px)/1.1 'Playfair Display',Georgia,serif;margin:18px 0}
+.nami-auth-card>p,.nami-account>p{font-size:13px;line-height:1.9;color:#7A6B60}
+.nami-auth-card form{display:grid;gap:18px;margin-top:30px}
+.nami-auth-card label{display:grid;gap:8px;font-size:11px;font-weight:600}
+.nami-auth-card input{width:100%;height:50px;border:1px solid #D7C8B8;border-radius:9px;padding:0 14px;background:white;color:#4A3A2F;font-size:15px}
+.nami-auth-card .primary{width:100%;border:0;border-radius:8px;background:#A96E53;min-height:52px}
+.nami-auth-error,.nami-auth-success{padding:14px;border-radius:9px;margin:18px 0;font-size:12px;line-height:1.7;background:#FBECE9;color:#914B40}
+.nami-auth-success{background:#EDF3E9;color:#4B6545}
+.nami-auth-success a,.nami-account a:not(.primary){text-decoration:underline;text-underline-offset:3px}
+.nami-auth-switch{font-size:12px;color:#806F62;margin-top:25px;text-align:center}
+.nami-auth-switch a{font-weight:700;color:#9C624A;margin-left:5px}
+.nami-auth-text,.nami-auth-back{display:block;border:0;background:none;color:#816E60;font-size:12px;margin:18px auto;text-align:center;cursor:pointer}
+.nami-auth-back{margin-top:30px}
+.nami-account{max-width:none;padding-left:max(5%,calc((100% - 1120px)/2));padding-right:max(5%,calc((100% - 1120px)/2))}
+.nami-account header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DED1C3;margin-bottom:65px;padding-bottom:15px;gap:18px}
+.nami-account header img{margin:0;width:145px}
+.nami-account header a:last-child{font-size:12px}
+.nami-account-user{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#FFFCF8;padding:20px;border:1px solid #E4D7CA;border-radius:12px;margin:25px 0}
+.nami-account-user div{display:grid;gap:6px;min-width:0}.nami-account-user small{font-size:9px;letter-spacing:.15em;color:#8C796B}.nami-account-user strong{font-size:13px;overflow-wrap:anywhere}
+.nami-account-user button,.nami-account-booking button{border:1px solid #B58D78;background:transparent;padding:10px 15px;border-radius:6px;font-size:11px;color:#6A5143}
+.nami-account-shortcuts{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 55px}
+.nami-account-shortcuts .primary{background:#A96E53;border-color:#A96E53;border-radius:7px}
+.nami-account-secondary{border:1px solid #A96E53;padding:16px 22px;font-size:11px;letter-spacing:.06em}
+.nami-account-section{margin:45px 0}
+.nami-account-section h2{font:400 clamp(32px,4vw,46px) 'Playfair Display',Georgia,serif;margin:12px 0 24px}
+.nami-account-section>p{font-size:13px;line-height:1.8;color:#77675B}
+.nami-account-pass,.nami-account-booking,.nami-account-empty{background:#FFFCF8;border:1px solid #E5D6C7;border-radius:12px;padding:22px;margin:12px 0}
+.nami-account-pass{display:grid;grid-template-columns:1fr auto;gap:10px 20px}
+.nami-account-pass>div:first-child{display:grid;gap:8px}.nami-account-pass strong,.nami-account-booking strong{font:400 22px 'Playfair Display',Georgia,serif}
+.nami-account-pass small,.nami-account-booking small{font-size:11px;color:#87766A}
+.nami-pass-count{text-align:right;display:grid;gap:4px}.nami-pass-count b{font:400 34px 'Playfair Display',Georgia,serif}.nami-pass-count span,.nami-pass-used{font-size:10px;color:#847165}
+.nami-pass-used{grid-column:1/-1}
+.nami-pass-bar{height:5px;border-radius:9px;background:#EAE1D8;grid-column:1/-1;overflow:hidden}.nami-pass-bar i{display:block;height:100%;background:#B77B5E}
+.nami-account-booking{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.nami-account-booking>div{display:grid;gap:8px;min-width:0}.nami-booking-status{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#A66D52}
+.nami-account-empty{padding:30px}.nami-account-empty h2{font:400 30px 'Playfair Display',Georgia,serif}
+.nami-account-empty p{font-size:12px;line-height:1.8;color:#77675B}
+.nami-shop-intro{max-width:620px;margin-bottom:35px}
+.nami-shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:35px 0}
+.nami-shop-card{background:#FFFCF8;border:1px solid #E2D3C5;border-radius:14px;padding:27px;display:flex;flex-direction:column;align-items:flex-start;gap:17px}
+.nami-shop-card h2{font:400 28px 'Playfair Display',Georgia,serif;margin:0}
+.nami-shop-card p{font-size:12px;color:#79695D;line-height:1.8;min-height:42px}
+.nami-shop-card>strong{font:400 32px 'Playfair Display',Georgia,serif}
+.nami-shop-card button{margin-top:auto;width:100%;border-radius:7px;background:#A96E53;border:0}
+.nami-shop-card button:disabled{opacity:.55;cursor:not-allowed}
+.nami-account-back{display:inline-block;margin-top:35px;font-size:12px}
+.nami-learning-art{position:relative}
+.nami-site .nami-learning-photo{width:100%;height:100%;min-height:470px;position:absolute;inset:0;object-fit:cover;display:block}
+.nami-site .nami-learning-photo-caption{position:absolute;bottom:25px;left:28px;color:#fff;font-size:10px;letter-spacing:.22em;text-shadow:0 1px 5px #0008}
+@media(max-width:760px){.nami-account{padding:20px 5% 70px}.nami-account header{margin-bottom:42px}.nami-account-pass{padding:17px}.nami-account-booking{align-items:flex-start;flex-direction:column}.nami-account-shortcuts{display:grid}.nami-account-shortcuts>*{text-align:center;justify-content:center}.nami-site .nami-learning-photo{min-height:245px}.nami-site .nami-learning-art{min-height:245px}}
