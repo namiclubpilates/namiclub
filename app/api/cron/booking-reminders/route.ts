@@ -9,7 +9,7 @@ export async function GET(req:Request){
  const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}}),now=Date.now();let sent=0,skipped=0,failed=0;
  for(const type of ["24h","2h"] as const){
   const start=new Date(now+(type==="24h"?23:1)*3600000).toISOString(),end=new Date(now+(type==="24h"?25:3)*3600000).toISOString();
-  const {data:bookings,error}=await db.from("bookings").select("id,user_id,class_sessions(starts_at,class_types(name),instructors(name))").eq("status","confirmed").gte("class_sessions.starts_at",start).lt("class_sessions.starts_at",end);
+  const {data:bookings,error}=await db.from("bookings").select("id,user_id,class_sessions!inner(starts_at,class_types(name),instructors(name))").eq("status","confirmed").gte("class_sessions.starts_at",start).lt("class_sessions.starts_at",end);
   if(error)return NextResponse.json({error:"Unable to load upcoming bookings"},{status:500});
   for(const b of bookings||[]){
    const session=Array.isArray(b.class_sessions)?b.class_sessions[0]:b.class_sessions;if(!session)continue;
